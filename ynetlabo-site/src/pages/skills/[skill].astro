@@ -3,7 +3,7 @@ import { getCollection, render } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import GuideToc from "../../components/GuideToc.astro";
 import CopyCode from "../../components/CopyCode.astro";
-import { SITE, SKILLS, SOCIAL } from "../../consts";
+import { SITE, SKILLS, SKILL_SAMPLES, SOCIAL } from "../../consts";
 import { formatDate } from "../../utils";
 
 export async function getStaticPaths() {
@@ -20,6 +20,7 @@ export async function getStaticPaths() {
 const { entry, skills } = Astro.props;
 const { Content, headings } = await render(entry);
 const d = entry.data;
+const samples = SKILL_SAMPLES[d.name] ?? [];
 
 const origin = (Astro.site ?? new URL(SITE.url)).origin;
 const pageUrl = new URL(`/skills/${entry.id}`, Astro.site ?? SITE.url).href;
@@ -97,6 +98,23 @@ const breadcrumbLd = {
       </div>
 
       <div class="skill-main">
+        {
+          samples.length > 0 && (
+            <section class="samples">
+              <h2 class="samples__title">作れるもののサンプル</h2>
+              {samples.map((s) => (
+                <figure class="samples__item">
+                  <a href={s.src} target="_blank" rel="noopener">
+                    <img src={s.src} width={s.width} height={s.height} alt={s.caption} loading="lazy" />
+                  </a>
+                  <figcaption>{s.caption}</figcaption>
+                </figure>
+              ))}
+              <p class="samples__note">架空のデータで作ったものです。画像を押すと大きく表示します。</p>
+            </section>
+          )
+        }
+
         {
           d.trigger && (
             <details class="card trigger">
@@ -176,6 +194,33 @@ const breadcrumbLd = {
 </BaseLayout>
 
 <style>
+  /* ----- サンプル画像 ----- */
+  .samples {
+    margin-bottom: 2rem;
+  }
+  .samples__title {
+    font-size: 1.15rem;
+    margin-bottom: 1rem;
+  }
+  .samples__item {
+    margin: 0 0 1.25rem;
+  }
+  .samples__item img {
+    display: block;
+    max-width: 100%;
+    max-height: 32rem;
+    width: auto;
+    height: auto;
+    border-radius: 0.75rem;
+    border: 1px solid rgb(128 128 128 / 0.25);
+  }
+  .samples__item figcaption,
+  .samples__note {
+    font-size: 0.82rem;
+    color: var(--color-muted);
+    margin-top: 0.4rem;
+  }
+
   /* ----- ヘッダ ----- */
   .skill-head {
     padding-top: 2.5rem;

@@ -218,3 +218,30 @@ export function categoryHref(name: string): string {
   // 末尾スラッシュは canonical / sitemap と揃えるため（articleHref と同じ理由）
   return `/archives/category/${categorySlug(name)}/`;
 }
+
+/**
+ * スキル紹介ページに出す「作れるもの」のサンプル画像。キーはスキル名。
+ * 画像は public/images/skills/ に置く。本文（src/content/skills）は同期で作り直されるので、ここで持つ。
+ * すべて架空のデータで作ったもの。
+ */
+export const SKILL_SAMPLES: Record<
+  string,
+  { src: string; width: number; height: number; caption: string }[]
+> = {
+  "trip-planner-web": [
+    { src: "/images/skills/trip-planner-web.webp", width: 1200, height: 820, caption: "Web 版のしおりの冒頭（写真は仮のイラスト）" },
+  ],
+  "trip-planner-pdf": [
+    { src: "/images/skills/trip-planner-pdf.webp", width: 900, height: 1160, caption: "提案書スタイルの PDF の組版（写真は仮のイラスト）" },
+  ],
+  "trip-map": [
+    { src: "/images/skills/trip-map-1.webp", width: 900, height: 480, caption: "広域ルート図" },
+    { src: "/images/skills/trip-map-2.webp", width: 760, height: 380, caption: "海岸線つきのエリア地図" },
+  ],
+  "ui-sketch": [
+    { src: "/images/skills/ui-sketch.webp", width: 1200, height: 760, caption: "番号付きの注釈と画面遷移が入ったラフ画" },
+  ],
+  "exam-prep": [
+    { src: "/images/skills/exam-prep.webp", width: 800, height: 690, caption: "解説つきの小テスト（HTML 1 枚で動く）" },
+  ],
+};
