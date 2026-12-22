@@ -89,6 +89,12 @@
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
   }
+  /* iPhone の Safari で、どこかが少しでも横にはみ出すとページ全体が左右に動く。
+     横方向だけ切る（hidden だとヘッダーの sticky が効かなくなるので clip）。 */
+  html,
+  body {
+    overflow-x: clip;
+  }
   body {
     font-family: var(--font-sans);
     color: var(--color-body);
@@ -566,6 +572,15 @@
   .guide-prose td {
     display: block;
     width: auto;
+  }
+  /* カードに積み直したら横スクロールの箱にしない（指で触ると表だけ横に動くため）。
+     長い URL などは折り返す */
+  .guide-prose table {
+    overflow-x: visible;
+  }
+  .guide-prose td {
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
   .guide-prose thead {
     display: none;
