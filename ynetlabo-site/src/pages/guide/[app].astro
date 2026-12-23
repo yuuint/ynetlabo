@@ -224,7 +224,8 @@ const breadcrumbLd = {
 
   @media (max-width: 900px) {
     .guide-body {
-      grid-template-columns: 1fr;
+      /* 1fr だけだと、フロー図を描き終わるまで定義文の長さに列が広がり、本文が画面からはみ出す */
+      grid-template-columns: minmax(0, 1fr);
       gap: 1.75rem;
     }
     .guide-aside {
